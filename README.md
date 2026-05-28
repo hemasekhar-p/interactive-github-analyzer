@@ -7,9 +7,15 @@ This project implements a production-ready, interactive GitHub Issue Analyzer Ag
 The project follows a modular architecture leveraging the Google ADK framework.
 
 ### Components
-- **`IssueAnalyzerAgent`**: Defines the agent's persona, instructions, and tools. It uses `LlmAgent` builder and registers tools as `FunctionTool`.
-- **`GitHubClient`**: A helper class to interact with the GitHub REST API using OkHttp and Gson. Supports pagination for fetching repositories.
-- **`Main`**: The entry point that launches the agent with a Dev UI (AdkWebServer) and demonstrates session management.
+1. **`Main`**: The entry point that launches the agent with a Dev UI (`AdkWebServer`) and demonstrates session management.
+2. **`IssueAnalyzerAgent`**: Defines the agent's persona, instructions, and tools. It uses `LlmAgent` builder and registers tools as `FunctionTool`.
+3. **`tools`**: Contains specialized classes registered as tools for the agent, invoked based on user requests:
+    - `TriageTool`: The initial entry point for fetching and categorizing issues.
+    - `UserProfilingTool`: Fetches deep details for any GitHub user (Author, Commenter, Reviewer).
+    - `CommentAnalysisTool`: Summarizes discussions on issues.
+    - `PullRequestTool`: Fetches and analyzes Pull Request details.
+    - `UserRepositoriesTool`: Lists public repositories of a user.
+4. **`GitHubClient`**: A helper class to interact with the GitHub REST API using OkHttp and Gson. Used by the tools to fetch data. Supports pagination for fetching repositories.
 
 ### State Management
 Multi-turn conversational context is maintained. Due to ADK schema generation limitations with `ToolContext`, a custom `State` class (using `ThreadLocal`) is used to store temporary state (e.g., `temp:current_issue`).
