@@ -33,7 +33,6 @@ public class UserProfilingTool {
             String twitter = profile.twitterUsername() != null ? "@" + profile.twitterUsername() : "None";
             
             boolean isGoogle = company.toLowerCase().contains("google") || orgs.stream().anyMatch(o -> o.toLowerCase().contains("google"));
-            String contributions = "Prior contribution history: Checked open issues/PRs (Simulated).";
 
             StringBuilder sb = new StringBuilder();
             sb.append("User Profile for ").append(username).append(":\n");
@@ -56,7 +55,6 @@ public class UserProfilingTool {
             sb.append("  Email: ").append(email).append("\n");
             sb.append("  Twitter: ").append(twitter).append("\n");
             sb.append("  Associated with Google: ").append(isGoogle ? "Yes" : "No").append("\n");
-            sb.append("  ").append(contributions).append("\n");
 
             Map<String, Object> response = new HashMap<>();
             response.put("result", sb.toString());
