@@ -21,12 +21,13 @@ public class CommentAnalysisTool {
 
     @Schema(description = "Identifies all non-author comments and summarizes their intent and content.")
     public static Map<String, Object> analyzeComments(
+            @Schema(description = "The GitHub repository name") String repo,
             @Schema(description = "The issue number") int issueNumber) {
         try {
             // Update state to remember the current issue
             State.get().put("temp:current_issue", issueNumber);
 
-            GitHubClient gitHubClient = new GitHubClient();
+            GitHubClient gitHubClient = new GitHubClient(repo);
             List<Comment> comments = gitHubClient.getComments(issueNumber);
             Issue issue = gitHubClient.getIssue(issueNumber);
             String author = issue.user().login();

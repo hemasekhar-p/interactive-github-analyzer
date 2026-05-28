@@ -31,17 +31,21 @@ public class GitHubClient {
     private final String repo;
     private final String token;
 
-    public GitHubClient() {
+    public GitHubClient(String repo) {
         this.httpClient = new OkHttpClient();
         this.gson = new Gson();
         
         // Read config from environment variables
         this.owner = System.getenv("GITHUB_OWNER");
-        this.repo = System.getenv("GITHUB_REPO");
         this.token = System.getenv("GITHUB_TOKEN");
+        this.repo = repo;
 
         Objects.requireNonNull(owner, "GITHUB_OWNER environment variable must be set");
-        Objects.requireNonNull(repo, "GITHUB_REPO environment variable must be set");
+        Objects.requireNonNull(repo, "Repository name must be specified");
+    }
+
+    public GitHubClient() {
+        this(System.getenv("GITHUB_REPO"));
     }
 
     private Request.Builder createRequestBuilder(String url) {

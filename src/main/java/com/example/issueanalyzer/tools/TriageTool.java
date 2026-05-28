@@ -18,9 +18,10 @@ public class TriageTool {
 
     @Schema(description = "Fetches issue details, categorizes it, and returns raw data for the LLM to analyze.")
     public static Map<String, Object> triageIssue(
+            @Schema(description = "The GitHub repository name") String repo,
             @Schema(description = "The GitHub issue number") int issueId) {
         try {
-            GitHubClient gitHubClient = new GitHubClient();
+            GitHubClient gitHubClient = new GitHubClient(repo);
             Issue issue = gitHubClient.getIssue(issueId);
 
             String title = issue.title();

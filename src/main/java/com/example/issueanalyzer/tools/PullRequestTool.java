@@ -15,9 +15,10 @@ public class PullRequestTool {
 
     @Schema(description = "Fetches Pull Request details and returns raw data for the LLM to analyze.")
     public static Map<String, Object> triagePullRequest(
+            @Schema(description = "The GitHub repository name") String repo,
             @Schema(description = "The GitHub pull request number") int prId) {
         try {
-            GitHubClient gitHubClient = new GitHubClient();
+            GitHubClient gitHubClient = new GitHubClient(repo);
             Map<String, Object> pr = gitHubClient.getPullRequest(prId);
 
             String title = (String) pr.get("title");
